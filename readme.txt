@@ -2,9 +2,9 @@
 Contributors: skalanter, modernaweb
 Donate link: http://modernaweb.net/
 Tags: page builder, editor, elementor widgets, elementor addon, typography
-Stable tag: 2.0.0
+Stable tag: 2.0.1
 Requires at least: 6.0
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
 License: GPLv3 or later
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -136,6 +136,10 @@ GSAP is **not** bundled. It is loaded from a CDN URL that you supply in Settings
 
 
 ## Changelog
+
+= 2.0.1 — 2026-12-25 =
+- Security: Fixed a security issue in the Black Interactive Links and Black Tabs widgets. Thanks to Patchstack for reporting it.
+- Improved: Hardened output handling in Black GSAP Trigger.
 
 = 2.0.0 — 2026-11-23 =
 - Refactored: Plugin Structure and internal architecture under a dedicated namespace

@@ -1495,7 +1495,8 @@ transformStyle: "preserve-3d",
                 echo $this->prepare_html_content( $output, $settings ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sanitized above, then class-annotated.
                 echo '</div>';
 
-                if ( $gsap_ready && $html_target_sel !== '' ) {
+                // The JS fragments are raw code, so only trusted authors get the script.
+                if ( $this->owner_can_run_js() && $gsap_ready && $html_target_sel !== '' ) {
                     $html_st_trigger = $this->extract_scrolltrigger_selector( $html_trigger );
                     $st_missing_guard = '';
                     if ( $html_st_trigger !== '' && $html_st_trigger !== $html_target_sel ) {
@@ -1793,6 +1794,19 @@ transformStyle: "preserve-3d",
         }
 
         return '<img src="' . esc_url( $url ) . '" class="bw-img-trigger-x" alt="' . esc_attr( $alt ) . '">'; // phpcs:ignore PluginCheck.CodeAnalysis.ImageFunctions.NonEnqueuedImage
+    }
+
+    /**
+     * Whether the author of the document holding this widget may store raw JS.
+     * Uses the Elementor document, so a template made by an admin still works
+     * when it is shown inside someone else's page.
+     */
+    private function owner_can_run_js() {
+        $document = \Elementor\Plugin::$instance->documents->get_current();
+        $post_id  = $document ? (int) $document->get_main_id() : (int) get_the_ID();
+        $author   = $post_id ? (int) get_post_field( 'post_author', $post_id ) : 0;
+
+        return $author && user_can( $author, 'unfiltered_html' );
     }
 
     /**

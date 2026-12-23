@@ -2382,6 +2382,7 @@ class GSAPTabs extends Widget_Base {
 							$tab_id    = 'bw-tabs-' . $widget_id . '-' . $index;
 							$panel_id  = 'bw-tabs-panel-' . $widget_id . '-' . $index;
 							$is_active = $index === 0;
+							$title_tag = black_widgets_get_allowed_tag( $tab['tab_title_tag'] ?? '', 'h3' );
 							?>
                         <div class="black-tabs__tab<?php echo $is_active ? ' black-tabs__tab--active' : ''; ?>"
                              role="tab"
@@ -2391,9 +2392,9 @@ class GSAPTabs extends Widget_Base {
                              tabindex="<?php echo $is_active ? '0' : '-1'; ?>"
                              data-tab-index="<?php echo esc_attr( $index ); ?>">
                             <div class="black-tabs__tab-header">
-                                <<?php echo tag_escape( $tab['tab_title_tag'] ?: 'h3' ); ?> class="black-tabs__tab-title<?php echo $is_active ? ' black-tabs__tab-title--active' : ''; ?>">
+                                <<?php echo $title_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- allowlisted tag ?> class="black-tabs__tab-title<?php echo $is_active ? ' black-tabs__tab-title--active' : ''; ?>">
                                     <?php echo esc_html( $tab['tab_title'] ); ?>
-                                </<?php echo tag_escape( $tab['tab_title_tag'] ?: 'h3' ); ?>>
+                                </<?php echo $title_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- allowlisted tag ?>>
                                 <p class="black-tabs__tab-description" <?php echo $is_active ? '' : 'style="height: 0; opacity: 0;"'; ?>>
                                     <?php echo esc_html( $tab['tab_description'] ); ?>
                                 </p>

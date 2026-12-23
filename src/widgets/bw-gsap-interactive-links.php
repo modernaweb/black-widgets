@@ -1404,7 +1404,7 @@ class GSAPInteractiveLinks extends \Elementor\Widget_Base {
                     if ( ! is_array( $item ) ) {
                         continue;
                     }
-                    $tag = tag_escape( $item['tag_type'] ?? 'h3' );
+                    $tag = black_widgets_get_allowed_tag( $item['tag_type'] ?? '', 'h3' );
                     $title = esc_html( sanitize_text_field( $item['title'] ?? '' ) );
                     $description = esc_html( sanitize_text_field( $item['short_description'] ?? '' ) );
                     $img = esc_url_raw( $item['image']['url'] ?? '' );
@@ -1415,7 +1415,7 @@ class GSAPInteractiveLinks extends \Elementor\Widget_Base {
                     <!-- Each menu item with data-image for hover preview -->
                     <li data-image="<?php echo esc_url( $img ); ?>">
                         <a href="<?php echo esc_url( $url ); ?>"<?php echo $target . $nofollow; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>>
-                            <<?php echo esc_attr( $tag ); ?> class="bw-il-title"><?php echo esc_html( $title ); ?></<?php echo esc_attr( $tag ); ?>>
+                            <<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- allowlisted tag ?> class="bw-il-title"><?php echo esc_html( $title ); ?></<?php echo $tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- allowlisted tag ?>>
                             <?php if ( $description ) : ?>
                                 <p class="bw-il-description"><?php echo esc_html( $description ); ?></p>
                             <?php endif; ?>

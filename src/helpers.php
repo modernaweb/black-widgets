@@ -6,6 +6,26 @@ if (!defined('ABSPATH')) {
 }
 
 /**
+ * Allowlist for settings that become an element name (Elementor does not
+ * validate SELECT values on save, and tag_escape() still lets "script" through).
+ *
+ * @param mixed  $tag      Stored value.
+ * @param string $fallback Used when $tag is not allowed.
+ * @return string
+ */
+function black_widgets_get_allowed_tag( $tag, $fallback = 'h3' ) {
+    static $allowed = array( 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'div', 'span', 'p' );
+
+    $tag = is_string( $tag ) ? strtolower( trim( $tag ) ) : '';
+    if ( in_array( $tag, $allowed, true ) ) {
+        return $tag;
+    }
+
+    $fallback = is_string( $fallback ) ? strtolower( $fallback ) : 'h3';
+    return in_array( $fallback, $allowed, true ) ? $fallback : 'h3';
+}
+
+/**
  * Adding custom icon to icon control in Elementor
  */
 function Black_Widgets_elementor_icons( $tabs = array() ) {
