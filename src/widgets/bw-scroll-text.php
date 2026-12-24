@@ -834,6 +834,7 @@ class ScrollText extends \Elementor\Widget_Base {
         if ( '' === $type4 ) {
             $type4 = 'none';
         }
+        $type4         = black_widgets_allowed_value( $type4, array_merge( [ 'none' ], black_widgets_scroll_fx_keys() ), 'none' );
         $has_scroll_fx = ( 'none' !== $type4 );
         $split_unit    = isset( $settings['animate_split_unit'] ) ? $settings['animate_split_unit'] : 'chars';
         if ( ! in_array( $split_unit, [ 'chars', 'words' ], true ) ) {
@@ -848,9 +849,9 @@ class ScrollText extends \Elementor\Widget_Base {
         $replay_attr = '';
         $delay_attr  = '';
         if ( $has_scroll_fx ) {
-            $title_scrub = ( empty( $settings['title_scrub'] ) || $settings['title_scrub'] === 'off' )
-                ? 'data-no-scrub'
-                : $settings['title_scrub'];
+            $title_scrub = ( isset( $settings['title_scrub'] ) && 'scrub_mode' === $settings['title_scrub'] )
+                ? 'scrub_mode'
+                : 'data-no-scrub';
             $replay_attr = ( ! empty( $settings['title_replay'] ) && 'yes' === $settings['title_replay'] && 'scrub_mode' !== $title_scrub )
                 ? ' data-bw-replay'
                 : '';

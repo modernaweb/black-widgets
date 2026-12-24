@@ -1683,6 +1683,8 @@ class ImagePro extends \Elementor\Widget_Base {
         $perspective				= isset($settings['perspective'])						? $settings['perspective']							: '0px';
         $perspective_child			= isset($settings['perspective_child'])					? $settings['perspective_child']					: '0px';
         $cursor						= isset($settings['widget_cursor'])						? $settings['widget_cursor']						: 'auto';
+        $cursor_keys    = [ 'auto', 'default', 'none', 'pointer', 'not-Allowed', 'wait', 'progress', 'help', 'context-menu', 'cell', 'crosshair', 'text', 'wetical-text', 'grab', 'grabbing', 'alias', 'copy', 'move', 'zoom-in', 'zoom-out', 'col-resize', 'row-resize', 'nesw-resize', 'newse-resize', 'ew-resize', 'ns-resize', 'n-resize', 'w-resize', 's-resize', 'e-resize', 'nw-resize', 'ne-resize', 'sw-resize', 'se-resize' ];
+        $cursor         = black_widgets_allowed_value( $cursor, $cursor_keys, 'default' );
         if ( $has_image_link && ( 'auto' === $cursor || 'default' === $cursor ) ) {
             $cursor = 'pointer';
         }
@@ -1770,17 +1772,22 @@ class ImagePro extends \Elementor\Widget_Base {
         // Apply classes on the <img> itself (bw-parallax must be on IMG for simpleParallax).
         $img_classes = trim( ( $parallax === 'bw-parallax' ? 'bw-parallax ' : '' ) . 'bw-img-tag bw-cursor-' . $cursor );
         if ( $image_html ) {
+            $class_attr = esc_attr( $img_classes );
             if ( preg_match( '/<img\b[^>]*\bclass="/i', $image_html ) ) {
-                $image_html = preg_replace(
+                $image_html = preg_replace_callback(
                     '/(<img\b[^>]*\bclass=")/i',
-                    '$1' . esc_attr( $img_classes ) . ' ',
+                    static function ( $matches ) use ( $class_attr ) {
+                        return $matches[1] . $class_attr . ' ';
+                    },
                     $image_html,
                     1
                 );
             } else {
-                $image_html = preg_replace(
+                $image_html = preg_replace_callback(
                     '/<img\b/i',
-                    '<img class="' . esc_attr( $img_classes ) . '"',
+                    static function () use ( $class_attr ) {
+                        return '<img class="' . $class_attr . '"';
+                    },
                     $image_html,
                     1
                 );

@@ -2390,6 +2390,10 @@ class Typography extends \Elementor\Widget_Base {
         $vertical_rotation		= isset($settings['vertical_rotation'])					 ? $settings['vertical_rotation']				: '';
         $type2 		            = isset($settings['widget_type_2'])                      ? $settings['widget_type_2']					: '';
         $type4 		            = isset($settings['widget_type_4'])                      ? $settings['widget_type_4']					: '';
+        if ( '' !== $type4 ) {
+            $type4 = black_widgets_allowed_value( $type4, black_widgets_scroll_fx_keys(), 'bw-scroll-e-1' );
+        }
+        $vertical_rotation = black_widgets_allowed_value( $vertical_rotation, [ 'bw-rotation-1', 'bw-rotation-2', 'bw-rotation-3', 'bw-rotation-4', 'bw-rotation-5', 'bw-rotation-6', 'bw-rotation-7' ], '' );
         $custom_style_x         = ($type2 == 'custom-style')                             ? 'custom-style'								: '';
         $repeat                 = isset($settings['repetitive_repeat'])                  ? $settings['repetitive_repeat']				: '';
         $other_style            = isset($settings['repetitive_repeat_other_style'])      ? $settings['repetitive_repeat_other_style']	: '';

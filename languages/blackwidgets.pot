@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: Black Widgets\n"
-"POT-Creation-Date: 2026-11-20 02:36+0330\n"
+"POT-Creation-Date: 2026-12-24 21:16+0330\n"
 "PO-Revision-Date: 2026-11-20 02:34+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -242,7 +242,7 @@ msgid ""
 "or ask a developer to allow your own host."
 msgstr ""
 
-#: src/helpers.php:386
+#: src/helpers.php:433
 msgid "Elementor Icons"
 msgstr ""
 
@@ -5960,8 +5960,8 @@ msgstr ""
 msgid "Line Styles"
 msgstr ""
 
-#: src/widgets/bw-typography.php:2542 src/widgets/bw-typography.php:2547
-#: src/widgets/bw-typography.php:2560 src/widgets/bw-typography.php:2564
+#: src/widgets/bw-typography.php:2546 src/widgets/bw-typography.php:2551
+#: src/widgets/bw-typography.php:2564 src/widgets/bw-typography.php:2568
 msgid "Icon Image"
 msgstr ""
 

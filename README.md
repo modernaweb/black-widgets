@@ -143,8 +143,12 @@ Major update. Settings are kept. GSAP now loads only through widget dependencies
 ## Changelog
 
 ### 2.0.1 — 2026-12-25
-- Security: Fixed a security issue in the Black Interactive Links and Black Tabs widgets. Thanks to Patchstack for reporting it.
-- Improved: Hardened output handling in Black GSAP Trigger.
+
+- Security: Fixed security issues in the Black Interactive Links, Black Tabs and Black Typography widgets. Many thanks to the Patchstack team (https://patchstack.com) for responsibly reporting them and for the quick, helpful collaboration.
+- Improved: Hardened output handling in Black Scroll Text, Black Image Pro and Black GSAP Trigger.
+- Improved: Stricter validation of widget settings such as animation effects, tag types and cursor styles.
+- Improved: Safer handling of custom JavaScript in the Black GSAP Trigger widget.
+- Improved: Cleaner image markup output in Black Image Pro.
 
 
 ### 2.0.0 — 2026-11-23

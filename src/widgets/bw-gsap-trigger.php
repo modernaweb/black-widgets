@@ -1774,7 +1774,14 @@ transformStyle: "preserve-3d",
                         1
                     );
                 } else {
-                    $image_html = preg_replace( '/<img\b/i', '<img alt="' . $safe_alt . '"', $image_html, 1 );
+                    $image_html = preg_replace_callback(
+                        '/<img\b/i',
+                        static function () use ( $safe_alt ) {
+                            return '<img alt="' . $safe_alt . '"';
+                        },
+                        $image_html,
+                        1
+                    );
                 }
             }
 

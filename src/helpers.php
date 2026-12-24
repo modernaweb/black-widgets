@@ -26,6 +26,33 @@ function black_widgets_get_allowed_tag( $tag, $fallback = 'h3' ) {
 }
 
 /**
+ * Return $value only when it is one of $allowed, otherwise $default.
+ * Stored Elementor settings are not checked against a control's options on
+ * save, so anything printed into markup has to be checked here.
+ *
+ * @param mixed  $value   Stored value.
+ * @param array  $allowed Allowed values.
+ * @param string $default Used when $value is not allowed.
+ * @return string
+ */
+function black_widgets_allowed_value( $value, array $allowed, $default = '' ) {
+    return ( is_string( $value ) && in_array( $value, $allowed, true ) ) ? $value : $default;
+}
+
+/**
+ * Keys of the "animate on scroll" effects used by Typography and Scroll Text.
+ *
+ * @return string[]
+ */
+function black_widgets_scroll_fx_keys() {
+    $keys = array();
+    for ( $i = 1; $i <= 12; $i++ ) {
+        $keys[] = 'bw-scroll-e-' . $i;
+    }
+    return $keys;
+}
+
+/**
  * Adding custom icon to icon control in Elementor
  */
 function Black_Widgets_elementor_icons( $tabs = array() ) {
